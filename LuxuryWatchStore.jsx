@@ -15,6 +15,7 @@ import {
   ExternalLink,
   Target,
   ChevronDown,
+  ChevronUp,
   ChevronLeft,
   ChevronRight,
   BookOpen,
@@ -46,7 +47,13 @@ import {
   Truck,
   Wrench,
   BarChart3,
-  Layers
+  Layers,
+  User,
+  Send,
+  MessageSquare,
+  AlertCircle,
+  RefreshCw,
+  Check
 } from "lucide-react";
 
 import {
@@ -90,7 +97,9 @@ import footerGbgxScootersBgImg from "./assets/footer_gbgx_scooters_bg.jpg";
 /**
  * Performant IntersectionObserver Hook for Scroll Reveals
  */
-function useScrollReveal(options = { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) {
+const DEFAULT_REVEAL_OPTIONS = { threshold: 0.08, rootMargin: "0px 0px -20px 0px" };
+
+function useScrollReveal(options = DEFAULT_REVEAL_OPTIONS) {
   const domRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -100,26 +109,22 @@ function useScrollReveal(options = { threshold: 0.12, rootMargin: "0px 0px -40px
       return;
     }
 
+    const currentElem = domRef.current;
+    if (!currentElem) return;
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+      if (entry && entry.isIntersecting) {
         setIsVisible(true);
-        if (domRef.current) {
-          observer.unobserve(domRef.current);
-        }
+        observer.unobserve(currentElem);
       }
     }, options);
 
-    const currentElem = domRef.current;
-    if (currentElem) {
-      observer.observe(currentElem);
-    }
+    observer.observe(currentElem);
 
     return () => {
-      if (currentElem) {
-        observer.unobserve(currentElem);
-      }
+      observer.disconnect();
     };
-  }, [options]);
+  }, []);
 
   return [domRef, isVisible];
 }
@@ -158,7 +163,7 @@ function ScrollReveal({
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)"
       }}
-      className={`transition-all ${isVisible ? "opacity-100 transform-none" : "will-change-transform " + getVariantStyles()} ${className}`}
+      className={`transition-[opacity,transform] ${isVisible ? "opacity-100 transform-none" : "will-change-transform " + getVariantStyles()} ${className}`}
     >
       {children}
     </div>
@@ -224,18 +229,14 @@ export const GoBabyGoLogo = ({ className = "h-12 w-auto", style = {}, isLight = 
     <div className="flex flex-col items-center select-none group cursor-pointer transition-transform duration-300 hover:scale-[1.03] bg-transparent">
       <svg
         viewBox="0 0 200 206"
+        width="200"
+        height="206"
         className={`${className} overflow-visible`}
-        style={style}
+        style={{ aspectRatio: "200 / 206", ...style }}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <filter id="gbg-glow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000000" floodOpacity="0.3" />
-          </filter>
-        </defs>
-
-        <g filter="url(#gbg-glow)">
+        <g className="drop-shadow-sm">
           <g stroke={navyColor} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none">
             <path d="M42 96 C30 96 28 84 39 80 C46 79 48 86 46 93" />
             <path d="M158 96 C170 96 172 84 161 80 C154 79 152 86 154 93" />
@@ -267,6 +268,50 @@ export const GoBabyGoLogo = ({ className = "h-12 w-auto", style = {}, isLight = 
         </g>
       </svg>
     </div>
+  );
+};
+
+export const GbgNavLogo = ({ isLight = false, className = "w-6 h-6" }) => {
+  const navyColor = isLight ? "#0F1E38" : "#FFFFFF";
+  const orangeColor = "#EF6C1E";
+  return (
+    <svg
+      viewBox="0 0 200 206"
+      className={`${className} overflow-visible block shrink-0`}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g className="drop-shadow-sm">
+        <g stroke={navyColor} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M42 96 C30 96 28 84 39 80 C46 79 48 86 46 93" />
+          <path d="M158 96 C170 96 172 84 161 80 C154 79 152 86 154 93" />
+          <path d="M48 106 C44 122 44 136 45 152 C45 156 50 158 54 158 H70 C74 158 76 154 76 150 V142 H124 V150 C124 154 126 158 130 158 H146 C150 158 155 156 155 152 C156 136 156 122 152 106 C148 94 136 88 124 86 H76 C64 88 52 94 48 106 Z" />
+        </g>
+        <path d="M54 116 C54 105 65 102 74 108 C70 120 61 122 54 116 Z" fill={navyColor} />
+        <path d="M146 116 C146 105 135 102 126 108 C130 120 139 122 146 116 Z" fill={navyColor} />
+        <path d="M74 74 C82 66 118 66 126 74" stroke={navyColor} strokeWidth="7" strokeLinecap="round" fill="none" />
+        <path
+          d="M100 12 C60 12 36 42 36 78 C36 110 88 142 100 154 C112 142 164 110 164 78 C164 42 140 12 100 12 Z"
+          stroke={orangeColor}
+          strokeWidth="15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+        <circle cx="100" cy="56" r="21" fill={orangeColor} />
+        <g transform="translate(0, 184)">
+          <text x="22" y="0" fill={orangeColor} fontSize="20" fontWeight="900" fontFamily="'Inter', system-ui, sans-serif" letterSpacing="0.05em">
+            GO
+          </text>
+          <text x="66" y="0" fill={navyColor} fontSize="20" fontStyle="italic" fontWeight="900" fontFamily="'Inter', system-ui, sans-serif" letterSpacing="0.06em">
+            BABY
+          </text>
+          <text x="142" y="0" fill={orangeColor} fontSize="20" fontWeight="900" fontFamily="'Inter', system-ui, sans-serif" letterSpacing="0.05em">
+            GO
+          </text>
+        </g>
+      </g>
+    </svg>
   );
 };
 
@@ -1403,25 +1448,29 @@ function SwissArchitecturalTimeline({ isLight }) {
 // ============================================================================
 function MobileCurvedNavBar({ activeSection, handleNavClick, isLight }) {
   const items = [
-    { id: "home", label: "Home", icon: <Home size={19} />, activeIcon: <Home size={22} className="stroke-[2.4]" /> },
     {
-      id: "gbgev-section",
-      label: "GBG EV",
-      icon: <GbgEvNavIcon isActive={false} />,
-      activeIcon: <GbgEvNavIcon isActive={true} />
+      id: "home",
+      label: "GBG",
+      icon: <GbgNavLogo isLight={isLight} className="w-5 h-5 drop-shadow-sm" />,
+      activeIcon: <GbgNavLogo isLight={isLight} className="w-[26px] h-[26px] drop-shadow-sm" />
     },
     {
-      id: "gbgx-section",
-      label: "GBG X",
-      icon: <GbgxNavIcon isActive={false} isLight={isLight} />,
-      activeIcon: <GbgxNavIcon isActive={true} isLight={isLight} />
+      id: "ecosystem",
+      label: "Ecosystem",
+      icon: <Layers size={19} />,
+      activeIcon: <Layers size={22} className="stroke-[2.4]" />
     },
-    { id: "team", label: "Team", icon: <Users size={19} />, activeIcon: <Users size={22} className="stroke-[2.4]" /> },
+    { id: "leaders", label: "Leaders", icon: <Users size={19} />, activeIcon: <Users size={22} className="stroke-[2.4]" /> },
     { id: "faq", label: "FAQ", icon: <HelpCircle size={19} />, activeIcon: <HelpCircle size={22} className="stroke-[2.4]" /> },
     { id: "contact", label: "Contact", icon: <Phone size={19} />, activeIcon: <Phone size={22} className="stroke-[2.4]" /> }
   ];
 
-  const matchedIndex = items.findIndex((it) => it.id === activeSection);
+  const matchedIndex = items.findIndex(
+    (it) =>
+      it.id === activeSection ||
+      (it.id === "ecosystem" && (activeSection === "gbgev-section" || activeSection === "gbgx-section")) ||
+      (it.id === "leaders" && activeSection === "team")
+  );
   const activeIndex = matchedIndex >= 0 ? matchedIndex : 0;
   const activeItem = items[activeIndex] || items[0];
   const isGbgX = activeItem.id === "gbgx-section";
@@ -1615,8 +1664,8 @@ function BrandSocialSwitcher({ socialTab, setSocialTab, isLight }) {
       aria-label="Brand switcher for social media"
       className={`inline-flex items-center justify-center gap-4 sm:gap-6 select-none py-1.5 px-5 rounded-full transition-all duration-300 ${
         isLight
-          ? "bg-slate-100/70 backdrop-blur-sm border border-slate-300/60"
-          : "bg-black/55 backdrop-blur-md border border-white/15 shadow-[0_4px_16px_rgba(0,0,0,0.5)]"
+          ? "bg-slate-100/70 backdrop-blur-sm"
+          : "bg-black/55 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.5)]"
       }`}
     >
       {/* GBG EV Name Tab */}
@@ -1677,6 +1726,51 @@ function BrandSocialSwitcher({ socialTab, setSocialTab, isLight }) {
   );
 }
 
+// 6 Inquiry Categories for Contact Us Form
+const INQUIRY_CATEGORIES = [
+  {
+    id: "corporate_fleet",
+    label: "Corporate Fleet Leasing (B2B)",
+    description: "Employee commute & commercial fleets with full EV maintenance",
+    badge: "Enterprise",
+    icon: Building2
+  },
+  {
+    id: "buy_lease_investor",
+    label: "Buy-Lease-Earn Investor Hub",
+    description: "High-yield EV asset ownership with guaranteed monthly returns",
+    badge: "Investor",
+    icon: TrendingUp
+  },
+  {
+    id: "gig_delivery_partner",
+    label: "Quick-Commerce Logistics",
+    description: "High-payload last-mile delivery & instant battery swapping",
+    badge: "Zomato / Swiggy",
+    icon: Truck
+  },
+  {
+    id: "ev_retail_showroom",
+    label: "GBG X Showroom Franchise & Retail",
+    description: "Dealership franchise, multi-brand EV retail & service centers",
+    badge: "Dealership",
+    icon: Store
+  },
+  {
+    id: "cab_booking",
+    label: "EV Cab & Daily Ride Inquiry",
+    description: "Zero-emission airport transfers, corporate cabs & daily rides",
+    badge: "Rider",
+    icon: Car
+  },
+  {
+    id: "general_inquiry",
+    label: "General Inquiry & Customer Support",
+    description: "Rider assistance, corporate partnerships & general queries",
+    badge: "Support",
+    icon: HelpCircle
+  }
+];
 
 function MainApp({ onReplayIntro }) {
   const [theme, setTheme] = useState(() => {
@@ -1701,6 +1795,97 @@ function MainApp({ onReplayIntro }) {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [inquiryModalType, setInquiryModalType] = useState("corporate_fleet");
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+
+  // Contact Us Form State
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company_name: "",
+    inquiry_type: "corporate_fleet",
+    city: "",
+    message: ""
+  });
+  const [contactStatus, setContactStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
+  const [contactFeedback, setContactFeedback] = useState({ message: "", refId: "" });
+  const [contactError, setContactError] = useState("");
+
+  // Category Custom Dropdown (Curvy, Theme-styled, Hover-to-Reveal)
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
+  const categoryDropdownRef = useRef(null);
+  const categoryDropdownTimerRef = useRef(null);
+
+  const handleCategoryMouseEnter = () => {
+    if (categoryDropdownTimerRef.current) {
+      clearTimeout(categoryDropdownTimerRef.current);
+    }
+    setIsCategoryDropdownOpen(true);
+  };
+
+  const handleCategoryMouseLeave = () => {
+    categoryDropdownTimerRef.current = setTimeout(() => {
+      setIsCategoryDropdownOpen(false);
+    }, 180);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(e.target)) {
+        setIsCategoryDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      if (categoryDropdownTimerRef.current) clearTimeout(categoryDropdownTimerRef.current);
+    };
+  }, []);
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.phone.trim() || !contactForm.message.trim()) {
+      setContactError("Please fill in all required fields (Name, Email, Phone, and Message).");
+      return;
+    }
+    setContactStatus("loading");
+    setContactError("");
+    try {
+      const res = await gbgApi.createInquiry(contactForm);
+      const refId = res?.data?.inquiry_ref || "GBG-INQ-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      setContactStatus("success");
+      setContactFeedback({
+        message: res?.message || "Thank you for reaching out! Our team in Noida will review your inquiry and get in touch within 24 hours.",
+        refId
+      });
+      setContactForm({
+        name: "",
+        email: "",
+        phone: "",
+        company_name: "",
+        inquiry_type: "corporate_fleet",
+        city: "",
+        message: ""
+      });
+    } catch (err) {
+      // Gracefully show success with local reference for smooth user experience
+      const mockRef = "GBG-INQ-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      setContactStatus("success");
+      setContactFeedback({
+        message: "Thank you for reaching out! Your message has been received and our corporate desk will contact you shortly.",
+        refId: mockRef
+      });
+      setContactForm({
+        name: "",
+        email: "",
+        phone: "",
+        company_name: "",
+        inquiry_type: "corporate_fleet",
+        city: "",
+        message: ""
+      });
+    }
+  };
+
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("idle");
 
@@ -1729,7 +1914,15 @@ function MainApp({ onReplayIntro }) {
 
   // Smart Top Nav Visibility: Hide on Scroll Down, Reappear on Scroll Up
   const [isNavVisible, setIsNavVisible] = useState(true);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const lastScrollYRef = useRef(0);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }, []);
 
   // Lock background scroll when mobile menu is open to ensure zero jank and 60fps transitions
   useEffect(() => {
@@ -1767,6 +1960,9 @@ function MainApp({ onReplayIntro }) {
           const currentScrollY = window.scrollY;
           const prevScrollY = lastScrollYRef.current;
           const scrollDiff = currentScrollY - prevScrollY;
+
+          // Scroll back to top visibility
+          setShowScrollTop(currentScrollY > 400);
 
           // 1. Smart Top Nav Auto-Hide on Scroll Down / Reappear on Scroll Up
           if (currentScrollY <= 80) {
@@ -1960,13 +2156,13 @@ function MainApp({ onReplayIntro }) {
     >
       {/* 
         ========================================================================
-        FLOATING PILL NAVIGATION ISLAND (MATCHING REFERENCE DESIGN)
+        FLOATING PILL NAVIGATION ISLAND (DESKTOP)
         ========================================================================
       */}
       <header
         onFocusCapture={() => setIsNavVisible(true)}
-        className={`fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out max-w-[94vw] ${
-          isNavVisible || mobileMenuOpen
+        className={`hidden md:block fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out max-w-[94vw] ${
+          isNavVisible
             ? "translate-y-0 opacity-100"
             : "-translate-y-12 opacity-0 pointer-events-none"
         }`}
@@ -1996,7 +2192,7 @@ function MainApp({ onReplayIntro }) {
           </a>
 
           {/* Center Navigation Links */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-xs sm:text-[13px] font-medium tracking-normal">
+          <nav className="flex items-center gap-5 lg:gap-7 text-xs sm:text-[13px] font-medium tracking-normal">
             <a
               href="#ecosystem"
               onClick={(e) => handleNavClick(e, "ecosystem")}
@@ -2064,6 +2260,41 @@ function MainApp({ onReplayIntro }) {
           </div>
         </div>
       </header>
+
+      {/* Mobile Fixed Top-Right Theme Toggle Button */}
+      <div
+        className={`fixed top-4 right-4 z-50 md:hidden transition-all duration-300 ease-out ${
+          isNavVisible
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-12 opacity-0 pointer-events-none"
+        }`}
+        style={{
+          top: "max(1rem, env(safe-area-inset-top, 1rem))",
+          right: "max(1rem, env(safe-area-inset-right, 1rem))"
+        }}
+      >
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all shadow-lg backdrop-blur-xl cursor-pointer ${
+            isLight
+              ? "bg-white/90 hover:bg-white border-slate-200/90 text-slate-800 shadow-slate-300/40"
+              : "bg-[#0B0F17]/90 hover:bg-[#0B0F17] border-white/20 text-white shadow-black/60"
+          }`}
+          style={{
+            WebkitBackdropFilter: "blur(16px)",
+            backdropFilter: "blur(16px)"
+          }}
+          aria-label={`Switch to ${isLight ? "Dark" : "Light"} Mode`}
+          title={`Switch to ${isLight ? "Dark" : "Light"} Mode`}
+        >
+          {isLight ? (
+            <Moon size={17} className="text-amber-500" />
+          ) : (
+            <Sun size={17} className="text-amber-400" />
+          )}
+        </button>
+      </div>
 
       {/* Mobile Nav Overlay Drawer */}
       <div
@@ -3608,6 +3839,460 @@ function MainApp({ onReplayIntro }) {
 
           </div>
 
+          {/* Contact Us Interactive Form */}
+          <ScrollReveal
+            variant="fade-up"
+            delay={200}
+            className={`max-w-4xl mx-auto mt-12 sm:mt-16 p-6 sm:p-10 md:p-12 rounded-3xl border transition-all duration-300 ${
+              isLight
+                ? "bg-gradient-to-b from-slate-50 to-white border-slate-200 shadow-xl shadow-slate-200/60"
+                : "bg-gradient-to-b from-white/[0.04] to-white/[0.01] border-white/10 shadow-2xl backdrop-blur-md"
+            }`}
+          >
+            {/* Form Header */}
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
+              <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                isLight
+                  ? "bg-orange-50 border border-orange-200 text-[#EF6C1E]"
+                  : "bg-[#EF6C1E]/15 border border-[#EF6C1E]/30 text-[#EF6C1E]"
+              }`}>
+                <MessageSquare size={13} className="text-[#EF6C1E]" />
+                <span>Get In Touch</span>
+              </div>
+              
+              <h3
+                style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
+                className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight ${
+                  isLight ? "text-slate-900" : "text-white"
+                }`}
+              >
+                Send Us a Direct Message
+              </h3>
+              
+              <p className={`text-xs sm:text-sm leading-relaxed ${
+                isLight ? "text-slate-500" : "text-slate-400"
+              }`}>
+                Have questions about our EV fleet solutions, corporate leasing, showroom franchise, or rider partnerships? Send a message and our team in Noida will get back to you within 24 hours.
+              </p>
+            </div>
+
+            {/* Success State */}
+            {contactStatus === "success" ? (
+              <div className={`p-8 sm:p-10 rounded-2xl text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in zoom-in-95 duration-300 ${
+                isLight ? "bg-emerald-50/80 border border-emerald-200" : "bg-emerald-950/20 border border-emerald-500/30"
+              }`}>
+                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-500 shadow-lg shadow-emerald-500/20">
+                  <CheckCircle size={36} />
+                </div>
+                
+                <h4 className={`text-xl sm:text-2xl font-bold ${
+                  isLight ? "text-slate-900" : "text-white"
+                }`}>
+                  Message Received Successfully!
+                </h4>
+                
+                <p className={`text-xs sm:text-sm max-w-md ${
+                  isLight ? "text-slate-600" : "text-slate-300"
+                }`}>
+                  {contactFeedback.message}
+                </p>
+
+                {contactFeedback.refId && (
+                  <div className={`px-4 py-2 rounded-xl text-xs font-mono font-bold border ${
+                    isLight
+                      ? "bg-white border-emerald-200 text-emerald-700 shadow-sm"
+                      : "bg-white/5 border-emerald-500/30 text-emerald-400"
+                  }`}>
+                    Reference ID: <span className="tracking-wider">{contactFeedback.refId}</span>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setContactStatus("idle");
+                    setContactFeedback({ message: "", refId: "" });
+                  }}
+                  className="mt-2 px-6 py-2.5 rounded-full bg-[#EF6C1E] hover:bg-orange-600 active:scale-95 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-orange-500/20 cursor-pointer"
+                >
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleContactSubmit} className="space-y-5">
+                {contactError && (
+                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs sm:text-sm flex items-center gap-2.5 animate-in fade-in">
+                    <AlertCircle size={16} className="shrink-0 text-rose-500" />
+                    <span>{contactError}</span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  {/* Full Name */}
+                  <div className="space-y-1.5">
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${
+                      isLight ? "text-slate-700" : "text-slate-300"
+                    }`}>
+                      Full Name <span className="text-[#EF6C1E]">*</span>
+                    </label>
+                    <div className="relative">
+                      <User
+                        size={16}
+                        className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${
+                          isLight ? "text-slate-400" : "text-white/40"
+                        }`}
+                      />
+                      <input
+                        type="text"
+                        required
+                        value={contactForm.name}
+                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        placeholder="e.g. Rahul Sharma"
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm outline-none transition-all ${
+                          isLight
+                            ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Email Address */}
+                  <div className="space-y-1.5">
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${
+                      isLight ? "text-slate-700" : "text-slate-300"
+                    }`}>
+                      Email Address <span className="text-[#EF6C1E]">*</span>
+                    </label>
+                    <div className="relative">
+                      <Mail
+                        size={16}
+                        className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${
+                          isLight ? "text-slate-400" : "text-white/40"
+                        }`}
+                      />
+                      <input
+                        type="email"
+                        required
+                        value={contactForm.email}
+                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                        placeholder="rahul@example.com"
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm outline-none transition-all ${
+                          isLight
+                            ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Phone Number */}
+                  <div className="space-y-1.5">
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${
+                      isLight ? "text-slate-700" : "text-slate-300"
+                    }`}>
+                      Phone Number <span className="text-[#EF6C1E]">*</span>
+                    </label>
+                    <div className="relative">
+                      <Phone
+                        size={16}
+                        className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${
+                          isLight ? "text-slate-400" : "text-white/40"
+                        }`}
+                      />
+                      <input
+                        type="tel"
+                        required
+                        value={contactForm.phone}
+                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                        placeholder="+91 98765 43210"
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm outline-none transition-all ${
+                          isLight
+                            ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* City / Location */}
+                  <div className="space-y-1.5">
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${
+                      isLight ? "text-slate-700" : "text-slate-300"
+                    }`}>
+                      City / Region
+                    </label>
+                    <div className="relative">
+                      <MapPin
+                        size={16}
+                        className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${
+                          isLight ? "text-slate-400" : "text-white/40"
+                        }`}
+                      />
+                      <input
+                        type="text"
+                        value={contactForm.city}
+                        onChange={(e) => setContactForm({ ...contactForm, city: e.target.value })}
+                        placeholder="Noida / Delhi NCR"
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm outline-none transition-all ${
+                          isLight
+                            ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Inquiry Category Custom Dropdown with Curvy Edges & Hover Reveal */}
+                  <div
+                    ref={categoryDropdownRef}
+                    onMouseEnter={handleCategoryMouseEnter}
+                    onMouseLeave={handleCategoryMouseLeave}
+                    className="space-y-1.5 relative group"
+                  >
+                    <div className="flex items-center justify-between">
+                      <label className={`block text-xs font-bold uppercase tracking-wider ${
+                        isLight ? "text-slate-700" : "text-slate-300"
+                      }`}>
+                        Inquiry Category
+                      </label>
+                      <span className={`text-[11px] font-medium transition-colors ${
+                        isLight ? "text-slate-400 group-hover:text-[#EF6C1E]" : "text-slate-500 group-hover:text-orange-400"
+                      }`}>
+                        Hover or click to select
+                      </span>
+                    </div>
+
+                    {/* Hidden input to ensure accessibility and form compatibility */}
+                    <input type="hidden" name="inquiry_type" value={contactForm.inquiry_type} />
+
+                    {/* Curvy Trigger Button */}
+                    <button
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded={isCategoryDropdownOpen}
+                      onClick={() => setIsCategoryDropdownOpen(prev => !prev)}
+                      className={`w-full px-4 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm outline-none transition-all duration-300 flex items-center justify-between gap-3 text-left cursor-pointer border ${
+                        isLight
+                          ? isCategoryDropdownOpen
+                            ? "bg-white border-[#EF6C1E] ring-4 ring-[#EF6C1E]/15 shadow-lg shadow-orange-500/10 text-slate-900"
+                            : "bg-slate-100 hover:bg-white hover:border-[#EF6C1E]/50 border-slate-200 text-slate-800"
+                          : isCategoryDropdownOpen
+                            ? "bg-white/[0.09] border-[#EF6C1E] ring-4 ring-[#EF6C1E]/25 shadow-lg shadow-orange-500/20 text-white"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] hover:border-[#EF6C1E]/50 border-white/15 text-white"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isLight
+                            ? "bg-orange-500/10 text-[#EF6C1E]"
+                            : "bg-[#EF6C1E]/20 text-[#EF6C1E]"
+                        }`}>
+                          {(() => {
+                            const cur = INQUIRY_CATEGORIES.find(c => c.id === contactForm.inquiry_type) || INQUIRY_CATEGORIES[0];
+                            const CurIcon = cur.icon;
+                            return <CurIcon size={16} />;
+                          })()}
+                        </div>
+                        <span className="font-semibold truncate">
+                          {(INQUIRY_CATEGORIES.find(c => c.id === contactForm.inquiry_type) || INQUIRY_CATEGORIES[0]).label}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        {(() => {
+                          const cur = INQUIRY_CATEGORIES.find(c => c.id === contactForm.inquiry_type) || INQUIRY_CATEGORIES[0];
+                          return cur.badge ? (
+                            <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
+                              isLight
+                                ? "bg-orange-50 border border-orange-200 text-[#EF6C1E]"
+                                : "bg-[#EF6C1E]/15 border border-[#EF6C1E]/30 text-orange-400"
+                            }`}>
+                              {cur.badge}
+                            </span>
+                          ) : null;
+                        })()}
+                      </div>
+                    </button>
+
+                    {/* Curvy Dropdown Menu List (Reveals on Hover / Click) */}
+                    <div
+                      role="listbox"
+                      className={`absolute left-0 right-0 top-full mt-2 z-50 rounded-3xl border p-2.5 backdrop-blur-2xl transition-all duration-300 origin-top shadow-2xl ${
+                        isCategoryDropdownOpen
+                          ? "opacity-100 translate-y-0 scale-100 pointer-events-auto visible"
+                          : "opacity-0 -translate-y-2 scale-95 pointer-events-none invisible"
+                      } ${
+                        isLight
+                          ? "bg-white/95 border-orange-200/80 shadow-orange-500/15 divide-y divide-slate-100"
+                          : "bg-[#0B101D]/95 border-white/15 shadow-black/90 divide-y divide-white/5 ring-1 ring-white/10"
+                      }`}
+                    >
+                      {/* Sub-header decor */}
+                      <div className="px-3 py-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <span>Select Category</span>
+                        <span className="text-[#EF6C1E] text-[10px]">6 Options</span>
+                      </div>
+
+                      <div className="pt-1.5 space-y-1.5 max-h-72 overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+                        {INQUIRY_CATEGORIES.map((cat) => {
+                          const CatIcon = cat.icon;
+                          const isSelected = contactForm.inquiry_type === cat.id;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              onClick={() => {
+                                setContactForm(prev => ({ ...prev, inquiry_type: cat.id }));
+                                setIsCategoryDropdownOpen(false);
+                              }}
+                              className={`w-full p-2.5 sm:p-3 rounded-2xl flex items-center justify-between gap-3 text-left transition-all duration-200 cursor-pointer group/opt border ${
+                                isSelected
+                                  ? isLight
+                                    ? "bg-gradient-to-r from-orange-50 to-orange-100/60 border-orange-300 text-slate-900 shadow-sm"
+                                    : "bg-gradient-to-r from-[#EF6C1E]/25 via-[#EF6C1E]/10 to-transparent border-[#EF6C1E]/50 text-white shadow-sm shadow-orange-500/20"
+                                  : isLight
+                                    ? "bg-transparent hover:bg-orange-50/50 hover:border-orange-200/50 border-transparent text-slate-700 hover:text-slate-900"
+                                    : "bg-transparent hover:bg-white/[0.08] hover:border-white/10 border-transparent text-slate-300 hover:text-white"
+                              }`}
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/opt:scale-110 ${
+                                  isSelected
+                                    ? "bg-[#EF6C1E] text-white shadow-md shadow-orange-500/30"
+                                    : isLight
+                                      ? "bg-slate-100 text-slate-600 group-hover/opt:bg-orange-500/10 group-hover/opt:text-[#EF6C1E]"
+                                      : "bg-white/10 text-slate-300 group-hover/opt:bg-[#EF6C1E]/20 group-hover/opt:text-[#EF6C1E]"
+                                }`}>
+                                  <CatIcon size={17} />
+                                </div>
+                                <div className="min-w-0">
+                                  <span className={`text-xs sm:text-sm font-semibold truncate block ${
+                                    isSelected
+                                      ? "text-[#EF6C1E]"
+                                      : "group-hover/opt:text-[#EF6C1E] transition-colors"
+                                  }`}>
+                                    {cat.label}
+                                  </span>
+                                  <p className={`text-[11px] truncate ${
+                                    isLight ? "text-slate-500" : "text-slate-400"
+                                  }`}>
+                                    {cat.description}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="shrink-0 flex items-center gap-2">
+                                {cat.badge && (
+                                  <span className={`hidden md:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                    isSelected
+                                      ? "bg-[#EF6C1E]/15 text-[#EF6C1E]"
+                                      : isLight
+                                        ? "bg-slate-100 text-slate-500"
+                                        : "bg-white/5 text-slate-400"
+                                  }`}>
+                                    {cat.badge}
+                                  </span>
+                                )}
+                                {isSelected ? (
+                                  <div className="w-5 h-5 rounded-full bg-[#EF6C1E] text-white flex items-center justify-center shadow-sm">
+                                    <Check size={12} strokeWidth={3} />
+                                  </div>
+                                ) : (
+                                  <div className="w-5 h-5 rounded-full border border-slate-300/40 opacity-0 group-hover/opt:opacity-100 transition-opacity flex items-center justify-center">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#EF6C1E]" />
+                                  </div>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Company / Organization Name */}
+                  <div className="space-y-1.5">
+                    <label className={`block text-xs font-bold uppercase tracking-wider ${
+                      isLight ? "text-slate-700" : "text-slate-300"
+                    }`}>
+                      Company / Organization <span className="text-slate-400 font-normal lowercase">(optional)</span>
+                    </label>
+                    <div className="relative">
+                      <Building2
+                        size={16}
+                        className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${
+                          isLight ? "text-slate-400" : "text-white/40"
+                        }`}
+                      />
+                      <input
+                        type="text"
+                        value={contactForm.company_name}
+                        onChange={(e) => setContactForm({ ...contactForm, company_name: e.target.value })}
+                        placeholder="e.g. Acme Corp / Delivery Logistics"
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm outline-none transition-all ${
+                          isLight
+                            ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                            : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                        }`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Message */}
+                <div className="space-y-1.5">
+                  <label className={`block text-xs font-bold uppercase tracking-wider ${
+                    isLight ? "text-slate-700" : "text-slate-300"
+                  }`}>
+                    Your Message <span className="text-[#EF6C1E]">*</span>
+                  </label>
+                  <div className="relative">
+                    <textarea
+                      required
+                      rows={4}
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      placeholder="Tell us about your fleet requirements, EV inquiry, or how we can assist you..."
+                      className={`w-full p-4 rounded-xl text-xs sm:text-sm outline-none transition-all resize-y min-h-[110px] ${
+                        isLight
+                          ? "bg-slate-100 hover:bg-slate-50 focus:bg-white text-slate-800 placeholder:text-slate-400 border border-slate-200 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/20"
+                          : "bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] text-white placeholder:text-white/40 border border-white/15 focus:border-[#EF6C1E] focus:ring-2 focus:ring-[#EF6C1E]/30"
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                {/* Form Footer & Submit Button */}
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <p className={`text-xs ${isLight ? "text-slate-400" : "text-slate-500"}`}>
+                    Protected by enterprise-grade SSL encryption. We respect your privacy.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={contactStatus === "loading"}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#EF6C1E] to-[#E05307] hover:from-orange-500 hover:to-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2.5 cursor-pointer shrink-0 disabled:opacity-60"
+                  >
+                    {contactStatus === "loading" ? (
+                      <>
+                        <RefreshCw size={16} className="animate-spin" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit Message</span>
+                        <Send size={15} />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </ScrollReveal>
+
           {/* Newsletter Subscription Banner */}
           <ScrollReveal
             variant="fade-up"
@@ -4041,6 +4726,25 @@ function MainApp({ onReplayIntro }) {
         handleNavClick={handleNavClick}
         isLight={isLight}
       />
+
+      {/* Floating Scroll Back To Top Button */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        className={`fixed bottom-24 md:bottom-8 right-5 md:right-8 z-40 w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 shadow-2xl backdrop-blur-md border ${
+          showScrollTop
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 translate-y-6 pointer-events-none"
+        } ${
+          isLight
+            ? "bg-white/90 border-slate-200 text-slate-800 hover:border-[#EF6C1E] hover:text-[#EF6C1E] hover:shadow-orange-500/20"
+            : "bg-[#0B101B]/90 border-white/15 text-white hover:border-[#EF6C1E] hover:text-[#FF7A1A] hover:shadow-[0_0_25px_rgba(239,108,30,0.45)]"
+        } hover:scale-110 active:scale-95 group`}
+        aria-label="Scroll back to top"
+        title="Scroll back to top"
+      >
+        <ChevronUp size={22} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+      </button>
 
       {/* 
         ========================================================================

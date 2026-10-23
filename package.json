@@ -5,13 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mobile": "vite --host",
     "server": "node server.js",
     "server:php": "php -S localhost:8000 backend/router.php",
+    "server:mobile": "php -S 0.0.0.0:8000 backend/router.php",
     "migrate": "php backend/database/migrate.php",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cap:sync": "npm run build && npx cap sync",
+    "android:open": "npx cap open android",
+    "android:run": "npx cap run android",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/ios": "^8.5.3",
     "lucide-react": "^1.48.0",
     "mysql2": "^3.24.5",
     "react": "^18.3.1",
@@ -19,6 +29,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.6.1",
+    "tailwindcss": "^3.4.19",
     "vite": "^5.4.2"
   }
 }

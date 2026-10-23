@@ -1,5 +1,24 @@
 {
     "python.analysis.extraPaths": [
         "c:\\Users\\hrish\\.vscode\\extensions\\ms-security.ms-sentinel-2.3.0\\python"
-    ]
+    ],
+    "geminicodeassist.enable": false,
+    "geminicodeassist.inlineSuggestions.enableAuto": false,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.errors.incompleteClasspath.severity": "ignore",
+    "java.project.importHint": false,
+    "java.import.gradle.enabled": true,
+    "java.import.gradle.wrapper.enabled": true,
+    "java.import.gradle.version": "8.14.3",
+    "java.import.gradle.home": "C:/Users/hrish/.gradle/wrapper/dists/gradle-8.14.3-all/10utluxaxniiv4wxiphsi49nj/gradle-8.14.3",
+    "java.import.gradle.java.home": "C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot",
+    "gradle.java.home": "C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot",
+    "java.import.exclusions": [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/ios/**"
+    ],
+    "gradle.nestedProjects": true,
+    "gradle.autoDetect": "on",
+    "java.gradle.buildServer.enabled": "on"
 }

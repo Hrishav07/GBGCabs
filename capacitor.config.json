@@ -1,0 +1,9 @@
+{
+  "appId": "com.gbgcabs.app",
+  "appName": "GBG Cabs",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

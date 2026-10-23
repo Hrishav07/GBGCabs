@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import './index.css';
 import LuxuryWatchStore, { AppErrorBoundary } from './LuxuryWatchStore.jsx';
 
 const rootEl = document.getElementById('root');

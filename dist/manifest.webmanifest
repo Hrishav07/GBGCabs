@@ -1,0 +1,32 @@
+{
+  "name": "GoBabyGo Cabs EV Fleet",
+  "short_name": "GBG Cabs",
+  "description": "Powering India's Green Mobility Revolution. Sustainable Electric Commercial Fleet Solutions & Multi-Brand EV Ecosystem.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090D14",
+  "theme_color": "#EF6C1E",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["travel", "transportation", "business"]
+}

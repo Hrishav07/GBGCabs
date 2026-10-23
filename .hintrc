@@ -11,6 +11,14 @@
         ]
       }
     ],
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "scrollbar-width"
+        ]
+      }
+    ],
     "no-inline-styles": "default"
   }
 }
