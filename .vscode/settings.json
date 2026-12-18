@@ -1,6 +1,7 @@
 {
     "python.analysis.extraPaths": [
-        "c:\\Users\\hrish\\.vscode\\extensions\\ms-security.ms-sentinel-2.3.0\\python"
+        "c:\\Users\\hrish\\.vscode\\extensions\\ms-security.ms-sentinel-2.3.0\\python",
+        "c:\\Users\\hrish\\.vscode\\extensions\\ms-security.ms-sentinel-2.5.0\\python"
     ],
     "geminicodeassist.enable": false,
     "geminicodeassist.inlineSuggestions.enableAuto": false,

@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import LuxuryWatchStore, { AppErrorBoundary } from './LuxuryWatchStore.jsx';
+import App, { AppErrorBoundary } from './App.jsx';
 
 const rootEl = document.getElementById('root');
 if (rootEl) {
@@ -9,7 +9,7 @@ if (rootEl) {
     ReactDOM.createRoot(rootEl).render(
       <React.StrictMode>
         <AppErrorBoundary>
-          <LuxuryWatchStore />
+          <App />
         </AppErrorBoundary>
       </React.StrictMode>
     );

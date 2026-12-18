@@ -1,3 +1,200 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.gbg-prism-mask {
+  padding: var(--gbg-prism-width, 2px);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.gbg-prism-stroke {
+  animation-name: gbgPrismPerimeter;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.gbg-prism-spin,
+.gbg-orbit-spin,
+.gbg-orbit-counter {
+  animation-name: gbgPrismSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.gbg-orbit-paused,
+.gbg-orbit-paused .gbg-orbit-counter {
+  animation-play-state: paused !important;
+}
+
+@keyframes gbgPrismPerimeter {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes gbgPrismSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gbg-prism-stroke,
+  .gbg-prism-spin,
+  .gbg-orbit-spin,
+  .gbg-orbit-counter,
+  .gbg-hero-pop,
+  .gbg-hero-glyph {
+    animation: none !important;
+  }
+}
+
+.gbg-hero-pop {
+  animation: gbgHeroLetterPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.gbg-hero-glyph {
+  animation: gbgHeroGlyphBob 900ms ease-in-out infinite;
+}
+
+@keyframes gbgHeroLetterPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.68);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gbgHeroGlyphBob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+.gbg-badge-scene {
+  perspective: 1400px;
+}
+
+.gbg-badge-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gbg-badge-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.gbg-badge-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.gbg-badge-face--front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.gbg-badge-face--back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gbg-badge-card {
+    transition-duration: 0.2s;
+  }
+  .gbg-btn-dot,
+  .gbg-confetti-piece,
+  .gbg-btn-success-enter,
+  .gbg-btn-check-path {
+    animation: none !important;
+  }
+}
+
+.gbg-btn-dot {
+  animation: gbgBtnDotWave 760ms ease-in-out infinite;
+}
+
+.gbg-confetti-piece {
+  opacity: 0;
+  animation-name: gbgConfettiBurst;
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+.gbg-btn-success-enter {
+  animation: gbgBtnSuccessEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gbg-btn-check-path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: gbgBtnCheckDraw 360ms cubic-bezier(0.65, 0, 0.35, 1) 110ms forwards;
+}
+
+@keyframes gbgBtnDotWave {
+  0%, 60%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  30% {
+    transform: translate3d(0, -6px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes gbgConfettiBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.35) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(calc(-50% + var(--cx1)), var(--cy1), 0) scale(1) rotate(var(--cr1));
+    animation-timing-function: cubic-bezier(0.42, 0, 0.85, 0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--cx2)), var(--cy2), 0) scale(0.7) rotate(var(--cr2));
+  }
+}
+
+@keyframes gbgBtnSuccessEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gbgBtnCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

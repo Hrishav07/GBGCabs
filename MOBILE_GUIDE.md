@@ -92,5 +92,5 @@ Want changes in your code to reflect instantly on your phone or emulator without
    }
    ```
 3. Run `npx cap copy` once.
-4. Now, any change you save in [LuxuryWatchStore.jsx](file:///a:/GBGCabs/LuxuryWatchStore.jsx) or [GBGModals.jsx](file:///a:/GBGCabs/GBGModals.jsx) updates live on your phone screen!
+4. Now, any change you save in [App.jsx](file:///a:/GBGCabs/App.jsx) or [GBGModals.jsx](file:///a:/GBGCabs/GBGModals.jsx) updates live on your phone screen!
 5. When ready for final production release, remove `"url"` from `capacitor.config.json` and run `npm run cap:sync`.
